@@ -18,8 +18,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 SOURCES = ["emps", "hrtem", "co3o4"]
-STYLE = {"model": ("trained U-Net", "#1f77b4"), "planted": ("positive control (mask given)", "#2ca02c"),
-         "dummy": ("negative control (constant score)", "#7f7f7f"), "permuted": ("negative control (shuffled masks)", "#d62728")}
+STYLE = {"model": ("trained U-Net", "#6a4ce2"), "planted": ("positive control (mask given)", "#008a17"),
+         "dummy": ("negative control (constant score)", "#7f7f7f"), "permuted": ("negative control (shuffled masks)", "#ec4647")}
 
 
 def training_curve(r, out):

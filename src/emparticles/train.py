@@ -145,6 +145,9 @@ def train_model(name, x, y, xv, yv, sv, cfg, in_ch, plant, epochs, seed, log):
     model = UNet(in_ch=in_ch, base=mc["base"], depth=mc["depth"])
     opt = torch.optim.AdamW(model.parameters(), lr=mc["lr"], weight_decay=mc["weight_decay"])
     crop, bs = mc["crop"], mc["batch_size"]
+    steps_per_epoch = -(-len(x) // bs)
+    # one-cycle schedule: short warm-up, then cosine decay to ~0 (helps a short run converge)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=mc["lr"], total_steps=epochs * steps_per_epoch)
     gcrop = torch.Generator().manual_seed(seed + 7)
     best, best_state, history = -1.0, None, []
     print(f"[{name}] {n_params(model):,} parameters, {len(x)} training tiles, {len(xv)} validation tiles, "
@@ -165,6 +168,7 @@ def train_model(name, x, y, xv, yv, sv, cfg, in_ch, plant, epochs, seed, log):
             opt.zero_grad()
             loss.backward()
             opt.step()
+            sched.step()
             total += float(loss.detach())
             steps += 1
             if b % log == 0 or b == len(batches):

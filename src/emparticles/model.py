@@ -35,6 +35,14 @@ class UNet(nn.Module):
         self.head = nn.Conv2d(cin, 1, 1)
         self.pool = nn.MaxPool2d(2)
 
+    def embed(self, x):
+        """The bottleneck feature map averaged over the picture: one vector per tile (used for UMAP)."""
+        for i, d in enumerate(self.down):
+            x = d(x)
+            if i < len(self.down) - 1:
+                x = self.pool(x)
+        return x.mean(dim=(2, 3))
+
     def forward(self, x):
         skips = []
         for i, d in enumerate(self.down):

@@ -16,6 +16,11 @@ dependencies = [
     "safetensors>=0.4",
     "torch",
     "typst>=0.11",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "seaborn>=0.13",
+    "shap>=0.45",
+    "umap-learn>=0.5.5",
 ]
 
 # torch comes from the CPU-only wheel index (about 200 MB instead of the multi-GB CUDA build)
